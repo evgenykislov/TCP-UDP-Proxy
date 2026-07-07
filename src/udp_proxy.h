@@ -30,7 +30,7 @@ namespace proxy_ns
 	class UdpEndpointProxy
 	{
 	public:
-		UdpEndpointProxy(boost::asio::io_service& io_service, UdpProxyRule proxy_rule_);
+    UdpEndpointProxy(boost::asio::io_service& io_service, UdpProxyRule proxy_rule_);
 
 		~UdpEndpointProxy();
 
@@ -47,9 +47,10 @@ namespace proxy_ns
 
 	private:
 		UdpProxyRule proxy_rule;
-		boost::asio::ip::udp::socket proxy_socket;
+    boost::asio::io_service& io_service_;
+    boost::asio::ip::udp::socket proxy_socket;
 		UdpMsg recving_msg;
-		bool server_flag; // 服务器端代理，不超时，不限速
+		bool server_flag; // 路褞袨褋袞褔露袥覒褗袗薪袌卢袉禄褨卢袣卤袌卢袉禄袩挟袥些
 		global::msec_t active_tm;
 		std::queue<UdpMsg> recv_queue;
 		std::queue<UdpMsg> send_queue;

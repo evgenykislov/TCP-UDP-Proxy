@@ -52,8 +52,10 @@ set(HEADER_FILES
 )
 
 # find_package(Threads REQUIRED)
-find_package(Boost REQUIRED)
+find_package(Boost REQUIRED COMPONENTS filesystem program_options thread)
 
 add_executable (${PROJECT_NAME} ${SOURCE_FILES} ${HEADER_FILES})
 
 include_directories(${PROJECT_NAME} ${Boost_INCLUDE_DIRS})
+
+target_link_libraries(${PROJECT_NAME} Boost::filesystem Boost::program_options Boost::thread)

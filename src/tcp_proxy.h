@@ -3,6 +3,7 @@
 #include "buffer.h"
 #include "ip_proxy.h"
 #include <boost/asio.hpp>
+#include <boost/core/noncopyable.hpp>
 #include <boost/shared_ptr.hpp>
 #include <queue>
 #include <list>
@@ -68,7 +69,7 @@ private:
 
 typedef boost::shared_ptr<TcpConnection> TcpConn;
 
-//TcpProxy所有行为都由单个io_service驱动，因此不加锁
+//TcpProxy袥褖校袪袪袪袨袆露褬校袡碌覑褢褑io_service袟褝露袊袌卢孝褌覒袥袉禄褬校袥褕
 class TcpProxy
 	: private boost::noncopyable
 {
@@ -94,11 +95,6 @@ private:
 	void asyncWait();
 
 	void handleWait(const boost::system::error_code& error);
-
-	boost::asio::io_service& getIoService()
-	{
-		return acceptor.get_io_service();
-	}
 
 	friend class TcpConnection;
 

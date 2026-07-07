@@ -9,9 +9,10 @@ using namespace std;
 
 namespace proxy_ns
 {
-	UdpEndpointProxy::UdpEndpointProxy(boost::asio::io_service& io_service, UdpProxyRule proxy_rule_)
+  UdpEndpointProxy::UdpEndpointProxy(boost::asio::io_service& io_service, UdpProxyRule proxy_rule_)
 		: proxy_rule(proxy_rule_)
-		, proxy_socket(io_service)
+    , io_service_(io_service)
+    , proxy_socket(io_service_)
 		, recving_msg()
 		, server_flag(proxy_rule.src_port != 0)
 		, active_tm(0)
@@ -218,7 +219,7 @@ namespace proxy_ns
 						UdpProxyRule proxy_rule = ept->proxy_rule;
 						proxy_rule.dst_endpoint = msg.src;
 						proxy_rule.src_port = 0;
-						sender.reset(new UdpEndpointProxy(ept->proxy_socket.get_io_service(), proxy_rule));
+            sender.reset(new UdpEndpointProxy(ept->io_service_, proxy_rule));
 						if (sender->active_tm != 0)
 						{
 							new_epts[msg.src] = sender;
